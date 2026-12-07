@@ -72,6 +72,7 @@ jobs:
             --exclude ".gitignore" \
             --exclude "CLAUDE.md" \
             --exclude "SECURITY.md" \
+            --exclude "README.md" \
             --cache-control "max-age=31536000,public" \
             --metadata-directive REPLACE
 
@@ -126,6 +127,7 @@ jobs:
           aws s3 rm s3://${{ steps.cfn.outputs.bucket_name }}/.gitattributes || true
           aws s3 rm s3://${{ steps.cfn.outputs.bucket_name }}/CLAUDE.md || true
           aws s3 rm s3://${{ steps.cfn.outputs.bucket_name }}/SECURITY.md || true
+          aws s3 rm s3://${{ steps.cfn.outputs.bucket_name }}/README.md || true
 
       - name: Invalidate CloudFront cache
         run: |
