@@ -114,7 +114,7 @@ Workflows in `.github/workflows/`:
 
 | Workflow | When it runs | What it does |
 |----------|--------------|--------------|
-| `deploy.yml` (Deploy to AWS) | Every push to `main`, or by hand | Signs in to AWS through OIDC, reads the bucket name and distribution id from the `mitchellmeffert-website-stack` outputs, stamps `sitemap.xml` with the date `index.html` last changed, syncs the repo root to S3 (skipping `.git`, `.github`, `.claude`, `.planning`, `cdk`, `CLAUDE.md`, `SECURITY.md` and the git config files), sets short cache times on HTML, CSS, JS and SEO files, removes any of those skipped paths from the bucket, and invalidates the CloudFront cache. |
+| `deploy.yml` (Deploy to AWS) | Every push to `main`, or by hand | Signs in to AWS through OIDC, reads the bucket name and distribution id from the `mitchellmeffert-website-stack` outputs, stamps `sitemap.xml` with the date `index.html` last changed, syncs the repo root to S3 (skipping `.git`, `.github`, `.claude`, `.planning`, `cdk`, `CLAUDE.md`, `SECURITY.md`, `README.md` and the git config files), sets short cache times on HTML, CSS, JS and SEO files, removes any of those skipped paths from the bucket, and invalidates the CloudFront cache. |
 | `dependabot-auto-merge.yml` | Pull requests opened by Dependabot | Turns on squash auto-merge for minor and patch updates. Major updates wait for a person. |
 | `add-to-project.yml` | Issues opened, reopened or transferred | Adds the issue to Mitchell's GitHub project board. |
 
@@ -140,8 +140,8 @@ Workflows in `.github/workflows/`:
 ## Gotchas and history
 
 - **Every file at the repo root is published** unless `deploy.yml` excludes it. A new top-level file
-  (including this README) becomes a public URL on the site after the next deploy, unless it is added to
-  the `--exclude` list and the clean-up step in `deploy.yml`.
+  becomes a public URL on the site after the next deploy, unless it is added to the `--exclude` list and
+  the clean-up step in `deploy.yml`, as `CLAUDE.md`, `SECURITY.md` and this README are.
 - **Query strings are stripped** by the CloudFront function (it redirects `?anything` to the bare URL),
   so `?v=` cache-busting does nothing. That is why `css/style.css`, `js/custom.js`, `robots.txt` and
   `sitemap.xml` get a one-hour cache, and other files a one-year cache. Rename a file to bust its cache
