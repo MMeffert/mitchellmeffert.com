@@ -5,6 +5,51 @@ resume, and personal brand. Consulting is a secondary opportunity: keep the cont
 open to project inquiries, without adding dedicated service or location landing pages for
 non-branded lead generation.
 
+A single static page (S3 + CloudFront) plus a contact-form Lambda, all defined by one CDK stack.
+README.md is the full human guide; this file is the short version.
+
+## Layout
+
+- `index.html` -- the whole site, meta tags and JSON-LD; `404.html` -- not-found page
+- `css/style.css`, `js/custom.js` -- the site's own code; other files in `css/`, `js/` are vendored
+- `fonts/`, `images/` -- self-hosted fonts; images as JPG/PNG plus WebP
+- `cdk/app.ts` (settings), `cdk/lib/static-site-stack.ts` (the stack, incl. CSP),
+  `cdk/lambda/contact-form/index.js` (contact-form handler)
+- `.planning/` -- notes from the 2026 modernisation (may be stale; check against code)
+
+## Core concepts
+
+- Every file at the repo root is published unless `deploy.yml` excludes it. A new non-site file
+  needs adding to both the `--exclude` list and the clean-up step there.
+- The CSP blocks inline scripts: new JS goes in a file under `js/`; new third-party origins go in
+  `cspDirectives` in the stack, which then needs a CDK deploy.
+- CloudFront strips query strings, so `?v=` cache-busting does nothing; rename files instead.
+
+## Tech stack
+
+Plain HTML/CSS/JS, no build or package manager for the site. Vendored: Bootstrap 5.3.8 (CSS),
+Splide 4.1.4, Typed.js 2.1.0. Infra (`cdk/package.json`): aws-cdk-lib ^2.279.0, aws-cdk CLI
+^2.1150.0, TypeScript ~7.0.2, run via tsx; Lambda runtime Node.js 24.
+
+## Run and test
+
+No automated tests. Verified commands:
+
+```bash
+python3 -m http.server 8000          # repo root; site at http://localhost:8000
+cd cdk && npm ci
+npx tsc --noEmit                     # type check
+npm run synth                        # no AWS credentials needed
+```
+
+The contact form does not work from localhost. `npm run diff` needs AWS access (see below).
+
+## Conventions
+
+- Conventional commits (`feat:`, `fix(content):`, `chore(deps):`, `docs:`).
+- Edit `index.html` / `css/style.css` / `js/custom.js`; don't edit vendored files.
+- `js/custom.js` is a strict-mode IIFE with `initXxx` methods on one app object.
+
 ## Site
 
 Static HTML at the repo root (`index.html`, `404.html`, `css/`, `js/`, `fonts/`, `images/`) --
