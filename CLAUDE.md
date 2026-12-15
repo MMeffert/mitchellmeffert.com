@@ -63,23 +63,19 @@ auth). The CDK section below is only for infrastructure changes, not content upd
 
 ## AWS Configuration
 
-**This is a personal project - NOT a Roundhouse business project.**
-
 | Setting | Value |
 |---------|-------|
-| AWS Account | 241654197557 |
-| AWS Profile | `personal` |
 | Region | us-east-1 |
-| Domain | mitchellmeffert.com (Route 53 in same account) |
+| Domain | mitchellmeffert.com (Route 53 in the same account as the stack) |
 
-Always use `--profile personal` or set `AWS_PROFILE=personal` when running AWS/CDK commands for this project.
+Run AWS/CDK commands with a local AWS profile that has access to the site's account (set `AWS_PROFILE`).
 
 ## CDK Deployment
 
 ```bash
 cd cdk
 npm install
-export AWS_PROFILE=personal
+export AWS_PROFILE=<your-profile>
 npm run bootstrap   # First time only
 npm run deploy
 ```

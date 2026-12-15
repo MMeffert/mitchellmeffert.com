@@ -2,12 +2,12 @@
 
 Mitchell Meffert's personal portfolio site, live at <https://mitchellmeffert.com>. It is a single page
 that presents his profile, experience, certifications, recommendations and a contact form; visitors are
-employers, peers and the occasional consulting inquiry. It is a personal project, not a Roundhouse one.
+employers, peers and the occasional consulting inquiry.
 
 **Status:** active. Content changes are occasional; Dependabot keeps the infrastructure dependencies
 current every week.
 
-**Where it runs:** AWS account `241654197557`, region `us-east-1`. Files are served from a private S3
+**Where it runs:** AWS, region `us-east-1`. Files are served from a private S3
 bucket through CloudFront; the contact form is an AWS Lambda function that sends mail through Amazon SES.
 
 ## How it works
@@ -64,7 +64,7 @@ Prerequisites:
 
 - For the site: any static web server. Python 3 is enough.
 - For infrastructure work: Node.js (a current LTS release; the Lambda runs on Node.js 24), the AWS CLI,
-  and an AWS profile named `personal` with access to account `241654197557`.
+  and a local AWS profile with access to the site's account.
 
 Run the site locally from the repo root:
 
@@ -106,7 +106,7 @@ SES must have the `mitchellmeffert.com` domain identity verified in `us-east-1` 
 
 There is no automated test suite. Checks before shipping:
 
-- Infrastructure: `cd cdk && npx tsc --noEmit` (type check) and `npm run diff` (with `AWS_PROFILE=personal`)
+- Infrastructure: `cd cdk && npx tsc --noEmit` (type check) and `npm run diff` (with `AWS_PROFILE` set to that profile)
   to see what a deploy would change.
 - Site: open it locally and look at it; for visual changes, compare screenshots before and after.
 
@@ -124,12 +124,12 @@ Workflows in `.github/workflows/`:
 
 - **Site content:** merge to `main`. The deploy workflow publishes it in a few minutes. There is no
   staging site.
-- **Infrastructure** (anything in `cdk/`): deploy by hand from a machine with the `personal` profile:
+- **Infrastructure** (anything in `cdk/`): deploy by hand from a machine with that AWS profile:
 
   ```bash
   cd cdk
   npm install
-  export AWS_PROFILE=personal
+  export AWS_PROFILE=<your-profile>
   npm run diff
   npm run deploy
   ```
